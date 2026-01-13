@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이주 구금대안 해외사례 보고서</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Noto Sans KR Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            color: #0F0F0F;
+            scroll-behavior: smooth;
+        }
+        .bg-point { background-color: #FA6400; }
+        .text-point { color: #FA6400; }
+        .bg-section-blue { background-color: rgba(177, 205, 233, 0.3); }
+        .bg-summary { background-color: #E1C5A8; }
+        
+        .line-clamp-3 {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;  
+            overflow: hidden;
+        }
+        
+        .modal-overlay {
+            background-color: rgba(0, 0, 0, 0.7);
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-scrolled {
+            background-color: white;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+
+        /* Dropdown Hover logic */
+        .group:hover .group-hover\:visible {
+            visibility: visible;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-white">
+
+    <!-- Navigation Bar -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 py-4 px-6">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                <span class="text-xl font-black tracking-tighter uppercase">
+                    이주 구금대안 해외사례 보고서
+                </span>
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#intro" class="hover:text-point transition-colors font-medium">소개</a>
+                <div class="relative group">
+                    <button class="flex items-center hover:text-point transition-colors font-medium">
+                        국가별 구금대안 사례 <i data-lucide="chevron-down" class="ml-1 w-4 h-4"></i>
+                    </button>
+                    <div class="absolute top-full left-0 mt-2 w-48 bg-white shadow-xl rounded-lg opacity-0 invisible group-hover:visible transition-all border border-gray-100 py-2" id="country-dropdown">
+                        <!-- JS로 동적 채워짐 -->
+                    </div>
+                </div>
+                <a href="#researchers" class="hover:text-point transition-colors font-medium">연구진</a>
+            </div>
+
+            <button class="md:hidden" onclick="toggleMobileMenu()">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t mt-2 py-4 px-6 space-y-4 shadow-lg">
+            <a href="#intro" onclick="toggleMobileMenu()" class="block w-full text-left font-medium">소개</a>
+            <div class="pl-4 space-y-2 border-l-2 border-[#FA6400]">
+                <p class="text-xs text-gray-500 uppercase tracking-wider">국가별 사례</p>
+                <div id="mobile-country-list"></div>
+            </div>
+            <a href="#researchers" onclick="toggleMobileMenu()" class="block w-full text-left font-medium">연구진</a>
+        </div>
+    </nav>
+
+    <!-- Main Title (Hero) -->
+    <header class="pt-32 pb-20 px-6 bg-section-blue relative overflow-hidden">
+        <div class="container mx-auto relative z-10">
+            <div class="max-w-3xl">
+                <span class="inline-block px-3 py-1 bg-point text-white text-sm font-bold rounded-sm mb-4">REPORT 2025</span>
+                <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-6">
+                    국가별 이주 구금대안<br />
+                    <span class="text-point">ATD</span> 해외사례 보고서
+                </h1>
+                <p class="text-xl text-gray-700 leading-relaxed mb-8">
+                    인권과 효율성을 조화시킨 글로벌 이주 구금 대안(Alternatives to Detention)의 운영 모델을 모니터링하고 한국형 모델 도입을 위한 시사점을 제언합니다.
+                </p>
+                <a href="#cases" class="inline-flex px-8 py-4 bg-[#0F0F0F] text-white font-bold rounded-sm hover:bg-point transition-colors items-center">
+                    보고서 탐색하기 <i data-lucide="chevron-down" class="ml-2 animate-bounce"></i>
+                </a>
+            </div>
+        </div>
+        <div class="absolute right-[-10%] top-0 w-1/2 h-full bg-[#E1C5A8] bg-opacity-20 skew-x-12 -z-0"></div>
+    </header>
+
+    <!-- Introduction -->
+    <section id="intro" class="py-24 px-6 border-b border-gray-100">
+        <div class="container mx-auto">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold mb-8 relative">
+                        연구 목적 및 배경
+                        <div class="absolute bottom-[-10px] left-0 w-12 h-1 bg-point"></div>
+                    </h2>
+                    <div class="space-y-4 text-lg text-gray-700">
+                        <p>본 보고서는 사단법인 함께하는 빛의 후원을 받아 진행한 2025년 이주 구금대안(ATD) 해외사례 모니터링 연구의 결과물입니다.</p>
+                        <p>이주민 구금이 신체의 자유를 제약하는 최후의 수단이 되어야 한다는 국제 인권 규범에 발맞추어, 전 세계 주요 국가들이 시행 중인 다양한 대안 모델을 분석했습니다.</p>
+                        <p>단순한 감시를 넘어 지역사회 기반의 지원과 사례 관리가 이민 행정의 효율성과 인권 보호에 어떤 긍정적인 영향을 주는지 탐구합니다.</p>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-lg border-l-4 border-point">
+                    <h3 class="text-xl font-bold mb-4">주요 연구 질문</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <span class="text-point font-bold mr-3">01.</span>
+                            <span>국가별로 구금 대안의 법적 근거와 운영 주체는 누구인가?</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-point font-bold mr-3">02.</span>
+                            <span>민관 협력이 사례 관리의 신뢰도에 어떤 영향을 주는가?</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-point font-bold mr-3">03.</span>
+                            <span>한국형 구금 대안 모델에 가장 적합한 해외 사례는 무엇인가?</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Overseas Cases Section -->
+    <section id="cases" class="py-24 px-6 bg-[#F9FAFB]">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+                <div>
+                    <h2 class="text-3xl font-bold mb-4">국가별 구금대안 해외사례</h2>
+                    <p class="text-gray-600">미국, 유럽 등 주요국들의 다양한 사례 관리 및 보호 모델</p>
+                </div>
+                <!-- Search Bar -->
+                <div class="relative w-full md:w-96">
+                    <input 
+                        id="search-input"
+                        type="text" 
+                        placeholder="국가명, 키워드 검색..."
+                        class="w-full pl-12 pr-4 py-3 rounded-full border border-gray-200 focus:outline-none focus:ring-2 focus:ring-point transition-all shadow-sm"
+                    />
+                    <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5"></i>
+                </div>
+            </div>
+
+            <!-- Summary Box -->
+            <div class="mb-16 bg-summary p-8 md:p-12 rounded-xl shadow-inner relative overflow-hidden">
+                <div class="relative z-10 flex flex-col md:flex-row items-center gap-8">
+                    <div class="flex-1">
+                        <h3 class="text-2xl font-bold mb-4">연구 종합 정리</h3>
+                        <p class="text-lg leading-relaxed text-[#0F0F0F]">
+                            분석 결과, 효과적인 구금 대안은 공통적으로 <strong>'신뢰 기반의 사례 관리'</strong>와 <strong>'민관 파트너십'</strong>을 핵심 동력으로 삼고 있습니다. 
+                            단순한 위치 추적보다는 이민자가 절차를 이해하고 따를 수 있도록 돕는 상담과 복지 지원이 결합되었을 때 출석률이 가장 높게 나타났습니다.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-white bg-opacity-40 p-4 rounded text-center">
+                            <div class="text-3xl font-bold text-point">90%+</div>
+                            <div class="text-xs font-bold uppercase tracking-tighter">평균 준수율</div>
+                        </div>
+                        <div class="bg-white bg-opacity-40 p-4 rounded text-center">
+                            <div class="text-3xl font-bold text-point">1/5</div>
+                            <div class="text-xs font-bold uppercase tracking-tighter">행정 비용</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Country Cards Grid -->
+            <div id="case-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- JS로 동적 생성 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Researchers Section -->
+    <section id="researchers" class="py-24 px-6 border-b border-gray-50">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-bold mb-16 text-center">연구진</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-12 max-w-5xl mx-auto mb-20">
+                <div class="text-center group">
+                    <div class="w-24 h-24 bg-gray-100 rounded-full mx-auto mb-4 flex items-center justify-center group-hover:bg-[#B1CDE9] transition-colors overflow-hidden">
+                        <span class="text-2xl font-bold text-gray-400 group-hover:text-white">김</span>
+                    </div>
+                    <div class="font-bold text-lg">김진 호주/뉴질랜드 변호사</div>
+                    <div class="text-sm text-gray-500">공익법단체 두루</div>
+                </div>
+                <div class="text-center group">
+                    <div class="w-24 h-24 bg-gray-100 rounded-full mx-auto mb-4 flex items-center justify-center group-hover:bg-[#B1CDE9] transition-colors">
+                        <span class="text-2xl font-bold text-gray-400 group-hover:text-white">이</span>
+                    </div>
+                    <div class="font-bold text-lg">이상현 변호사</div>
+                    <div class="text-sm text-gray-500">공익법단체 두루</div>
+                </div>
+                <div class="text-center group">
+                    <div class="w-24 h-24 bg-gray-100 rounded-full mx-auto mb-4 flex items-center justify-center group-hover:bg-[#B1CDE9] transition-colors">
+                        <span class="text-2xl font-bold text-gray-400 group-hover:text-white">홍</span>
+                    </div>
+                    <div class="font-bold text-lg">홍혜인 변호사</div>
+                    <div class="text-sm text-gray-500">공익법단체 두루</div>
+                </div>
+                <div class="text-center group">
+                    <div class="w-24 h-24 bg-gray-100 rounded-full mx-auto mb-4 flex items-center justify-center group-hover:bg-[#B1CDE9] transition-colors">
+                        <span class="text-2xl font-bold text-gray-400 group-hover:text-white">김</span>
+                    </div>
+                    <div class="font-bold text-lg">김연주 변호사</div>
+                    <div class="text-sm text-gray-500">난민인권센터</div>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                 <span class="text-3xl md:text-4xl font-black text-gray-300 tracking-tighter uppercase opacity-80">
+                   이주구금대응네트워크
+                 </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#0F0F0F] text-white py-20 px-6">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-start gap-12">
+                <div class="max-w-md">
+                    <h4 class="text-2xl font-black tracking-tighter mb-6">이주 구금대안 해외사례 보고서</h4>
+                    <p class="text-gray-400 leading-relaxed mb-4">
+                        본 연구 사업은 <strong>사단법인 함께하는 빛</strong>의 후원으로 제작되었습니다. 이주민의 인권이 보호받는 사회를 위해 노력합니다. 보고서 내용과 관련된 문의는 아래 연락처로 부탁드립니다.
+                    </p>
+                    <div class="text-sm text-gray-500 space-y-1">
+                        <p>서울 중구 퇴계로8길 58, 3층 (04635)</p>
+                        <p>Tel: 02-6200-1853 | Fax: 02-6200-0811</p>
+                        <p>Email: duroo@duroo.org</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-16">
+                    <div>
+                        <h4 class="font-bold text-point mb-4 uppercase tracking-widest text-sm">참여단체</h4>
+                        <ul class="text-gray-400 text-sm space-y-2">
+                            <li>
+                                <a href="https://duroo.org/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-all flex items-center gap-1">
+                                    공익법단체 두루 <i data-lucide="external-link" class="w-3 h-3 opacity-50"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://nancen.org/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-all flex items-center gap-1">
+                                    난민인권센터 <i data-lucide="external-link" class="w-3 h-3 opacity-50"></i>
+                                </a>
+                            </li>
+                            <li class="pt-2 font-bold text-white border-t border-gray-800 mt-2">이주구금대응네트워크</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-point mb-4 uppercase tracking-widest text-sm">바로가기</h4>
+                        <ul class="text-gray-400 text-sm space-y-2">
+                            <li><a href="#intro" class="hover:text-white transition-colors">소개</a></li>
+                            <li><a href="#cases" class="hover:text-white transition-colors">해외사례</a></li>
+                            <li><a href="#researchers" class="hover:text-white transition-colors">연구진</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-16 pt-8 text-center text-xs text-gray-500">
+                © 2025 사단법인 함께하는 빛 & 공익법단체 두루 & 난민인권센터. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div id="modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-6 md:p-12">
+        <div class="absolute inset-0 modal-overlay" onclick="closeModal()"></div>
+        <div class="bg-white w-full max-w-2xl max-h-full overflow-y-auto rounded-2xl shadow-2xl relative z-10 scale-95 opacity-0 transition-all duration-300" id="modal-content">
+            <div class="sticky top-0 bg-white px-8 py-4 border-b flex justify-between items-center">
+                <h3 id="modal-title" class="text-2xl font-bold flex items-center">
+                    <!-- JS 채움 -->
+                </h3>
+                <button onclick="closeModal()" class="p-2 hover:bg-gray-100 rounded-full transition-colors">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <div class="p-8">
+                <div id="modal-badge" class="inline-block px-3 py-1 bg-section-blue text-[#0F0F0F] text-xs font-bold rounded mb-6">
+                    <!-- JS 채움 -->
+                </div>
+                <div id="modal-summary" class="bg-summary bg-opacity-20 p-6 rounded-lg mb-8 italic text-lg leading-relaxed text-[#0F0F0F]">
+                    <!-- JS 채움 -->
+                </div>
+                <div id="modal-body" class="prose prose-lg text-gray-700 leading-loose whitespace-pre-wrap">
+                    <!-- JS 채움 -->
+                </div>
+                <div class="mt-12 pt-8 border-t flex justify-end">
+                    <button onclick="closeModal()" class="px-6 py-2 bg-[#0F0F0F] text-white font-bold rounded hover:bg-point transition-colors">
+                        닫기
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll To Top Button -->
+    <button 
+        id="to-top-btn"
+        onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+        class="fixed bottom-8 right-8 p-4 bg-point text-white rounded-full shadow-lg hover:bg-[#0F0F0F] transition-all duration-300 z-40 opacity-0 translate-y-10 pointer-events-none"
+    >
+        <i data-lucide="arrow-up" class="w-6 h-6"></i>
+    </button>
+
+    <script>
+        // --- Data ---
+        const CASE_STUDIES = [
+            {
+                id: 'uk',
+                country: '영국',
+                flag: '🇬🇧',
+                summary: '이민 보석 제도로 석방체계를 일원화하고, 주기별 자동 보석 심리를 진행하여 불필요한 장기구금 방지',
+                details: `영국은 2016년 이민법을 통해 기존의 복잡한 석방 제도를 이민보석(Immigration Bail)으로 일원화하여 행정적 효율성과 법적 지위를 명확히 하였습니다. 보석 조건은 대상자의 상황에 맞춰 보고 의무, 거주지 지정, 전자 감시 등이 맞춤형으로 부과되며, 재정적 조건(보증금)은 보조적인 수단으로 활용됩니다.\n\n구금 초기 결정은 이민 준수 및 집행팀과 같은 일선 운영팀에서 내리나 '구금 게이트키퍼'라는 독립적 팀이 초기 결정의 합법성을 평가합니다. 4개월 이상 구금시 자동으로 보석 심리에 회부하는 제도를 통해 신체의 자유 침해를 최소화합니다.\n\n최근에는 시민사회 단체와 협력하여 '참여와 사례관리' 모델을 시범 운영하고 있습니다. 이 프로그램은 개인별 사례 관리자를 배정하여 주거, 건강, 법률 상담 등을 통합 지원하며, 특히 초기에 양질의 법률 상담을 제공하는 것이 사건 해결 속도를 높이고 행정 비용을 절감하는 데 효과적임을 입증하였습니다.`,
+                type: '이민보석 일원화형'
+            },
+            {
+                id: 'usa',
+                country: '미국',
+                flag: '🇺🇸',
+                summary: '스마트폰 앱(SmartLINK) 등 첨단기술을 활용한 디지털 감시망 중심의 ATD를 대규모로 운영',
+                details: `미국의 ATD는 전통적 구금에서 벗어나 첨단 기술을 활용한 '디지털 감시망'으로 급격히 전환되었습니다. 특히 'SmartLINK' 앱을 통한 안면 인식 및 GPS 위치추적이 보편화되어 현재 대상자의 84% 이상이 디지털 방식으로 관리됩니다.\n\n하지만 이러한 기술 감시는 사생활을 과도하게 침해하고 '지역사회 내 구금'이라는 비판을 받고 있습니다. 기술적 감시 외에 보석 석방, 자율 석방, 가석방 등 다양한 법적 틀을 가지고 있고, 위험 분류 평가(RCA) 시스템을 통해 구금 여부와 감시 정도를 결정합니다.\n\n한편, 사례 관리 모델인 '가족 사례 관리 프로그램(FCMP)'은 의료적, 정신적 지원과 법률 교육을 제공하여 99%의 높은 절차 준수율과 상당한 비용 절감 효과를 기록하여 인도적 대안의 가능성을 보여주었습니다. 하지만 최근 정책 기조는 사례 관리보다는 감시형 프로그램의 비중을 압도적으로 늘리는 방향으로 가고 있어 우려의 목소리가 커지고 있습니다.`,
+                type: '기술감시형'
+            },
+            {
+                id: 'germany',
+                country: '독일',
+                flag: '🇩🇪',
+                summary: '송환이 불가능한 이주민에게 둘둥(추방유예) 지위를 부여하여 지역사회 거주를 허용하고 정식 체류로의 전환 길을 열어둠',
+                details: `독일은 단일한 ATD 법률 대신 연방 체류법과 각 주의 행정규칙을 통해 유연하게 이주구금 및 구금대안 제도를 운영합니다. 구금 시 반드시 법원의 명령이 필요한 '법관 유보 원칙'을 철저히 준수하고, 미성년자와 가족은 원칙적으로 구금에서 제외되는 등 취약계층 보호가 강력하게 법제화되어 있습니다.\n\n가장 특징적인 제도는 '둘둥(Duldung)'이라 불리는 추방 유예 제도입니다. 이는 송환이 불가능한 이주민에게 지역사회 내 체류를 용인하는 사실상의 보편적 구금 대안으로 기능하며, 이주민이 사회통합 요건을 충족할 경우 정식 거주 허가로 전환될 수 있는 경로를 제공합니다.\n\n독일의 ATD 제도는 단순히 이주민을 감시하고 관리하는 것을 넘어, 자격을 갖춘 이주민을 사회 구성원으로 통합하려는 적극적인 사회 정책적 성격을 띠고 있습니다.`,
+                type: '체류자격 부여형'
+            },
+            {
+                id: 'sweden',
+                country: '스웨덴',
+                flag: '🇸🇪',
+                summary: '전통적으로 신뢰 기반 감독 제도를 운영해 왔으나, 최근 티도 협정 이후 귀환 센터 수용 및 감시 강화 정책으로 전환됨',
+                details: `스웨덴은 전통적으로 '감독(Supervision)' 제도를 통해 인도적 가치를 실현해 왔습니다. 구금은 최후의 수단으로만 사용하고, 아동의 구금기간을 최대 6일로 엄격히 제한하며 의료와 교육에 대한 권리를 보장해왔습니다.\n\n하지만 2022년 '티도 협정' 이후 정책 기조가 급변하여 통제 중심의 시스템으로 재편되고 있습니다. 기존의 자유로운 지역사회 거주 대신, 추방 명령을 받은 이들을 한곳에 수용하는 '귀환 센터(Return Centers)' 운영이 강화되었습니다.\n\n전자발찌 도입 검토 및 구금 기간 상한 연장 등, 기존의 인도적 가치보다는 행정적 효율성과 송환 강제력 확보에 더 집중하는 방향으로 제도가 변화하는 추세입니다.`,
+                type: '사례관리형'
+            },
+            {
+                id: 'belgium',
+                country: '벨기에',
+                flag: '🇧🇪',
+                summary: '아동구금을 법으로 금지하고, 일반 주택 형태의 귀환 거주지와 전문 코칭(ICAM)을 통해 자발적 협력을 유도',
+                details: `벨기에는 아동 구금으로 인한 과거의 인권 침해 판결을 계기로 아동구금 전면금지를 법제화하고, '가족 단위 귀환 거주지(Return Houses)' 모델을 발전시켰습니다. 이는 폐쇄된 시설이 아닌 일반 주택 형태의 반개방형 시설로, 아동이 일반 학교에 통학하고 부모가 외출할 수 있는 등 인권 친화적인 환경을 제공합니다.\n\n'ICAM 코칭' 시스템을 통해 이주민에게 배정된 사례 관리자가 정기 면담을 통해 법적 상황을 설명하고 자발적 귀환이나 합법 체류 방안을 함께 논의합니다. 이는 단순히 가두는 것보다 정보를 제공하고 소통하는 것이 행정 목적 달성에 더 효과적이라는 인식을 바탕으로 합니다.\n\n2024년 법 개정을 통해 아동구금을 전면 금지하는 제도적 결단을 내렸으나, 동시에 ICAM 코칭에 비협조적일 경우 이를 도주 우려의 증거로 삼아 즉각 구금할 수 있는 법적 근거도 강화되었습니다.`,
+                type: '사례관리형'
+            },
+            {
+                id: 'japan',
+                country: '일본',
+                flag: '🇯🇵',
+                summary: '구금 대신 민간 감리인이 지도, 감독하는 감리조치 제도를 신설하였으나 과도한 보증금과 사법 심사 부재 비판 존재',
+                details: `일본은 2023년 법 개정을 통해 기존의 가석방 제도 외에 '감리 조치'를 신설하여 친족이나 변호사 등 민간인이 이주민을 관리하도록 하는 제도를 만들었습니다. 이는 구금 대신 친족이나 변호사 등 '감리인'의 지도와 감독하에 이주민의 사회생활을 허용하는 형태지만, 실질적으로 강력한 제약조건을 동반합니다.\n\n감리인은 대상자의 생활을 보고해야 하고, 보고를 게을리할 경우 과태료 등 행정적 제재를 받게 되어 민간인에게 과도한 관리책임을 전가한다는 비판이 있습니다. 또한 고액의 보증금(최대 300만 엔) 납부 조건과 취업 금지 규정 때문에 경제적 능력이 없는 이주민은 해당 제도를 활용하기 어렵습니다.\n\n특히 구금에 대한 사법적 심사 없이 입국관리국이 결정 및 집행을 독점하고 있어, 일본의 ATD가 신체의 자유를 보호하기보다는 송환을 압박하기 위한 통제 수단으로 활용될 우려가 크다는 지적을 받고 있습니다.`,
+                type: '보증인형'
+            }
+        ];
+
+        // --- Initialize ---
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderNav();
+            renderCards();
+            setupEventListeners();
+        });
+
+        // --- Functions ---
+        function renderNav() {
+            const dropdown = document.getElementById('country-dropdown');
+            const mobileList = document.getElementById('mobile-country-list');
+            
+            CASE_STUDIES.forEach(c => {
+                const btn = document.createElement('button');
+                btn.className = "block w-full text-left px-4 py-2 text-sm hover:bg-gray-50 hover:text-point";
+                btn.innerHTML = `<span class="mr-2">${c.flag}</span>${c.country}`;
+                btn.onclick = () => scrollToId(c.id);
+                dropdown.appendChild(btn);
+
+                const mBtn = document.createElement('button');
+                mBtn.className = "block w-full text-left py-1 text-sm";
+                mBtn.innerHTML = `<span class="mr-2">${c.flag}</span>${c.country}`;
+                mBtn.onclick = () => { scrollToId(c.id); toggleMobileMenu(); };
+                mobileList.appendChild(mBtn);
+            });
+        }
+
+        function renderCards(filter = '') {
+            const grid = document.getElementById('case-grid');
+            grid.innerHTML = '';
+            
+            const filtered = CASE_STUDIES.filter(c => 
+                c.country.includes(filter) || c.summary.includes(filter) || c.details.includes(filter)
+            );
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '<div class="col-span-full py-20 text-center text-gray-500">검색 결과가 없습니다.</div>';
+                return;
+            }
+
+            filtered.forEach(c => {
+                const card = document.createElement('div');
+                card.id = c.id;
+                card.className = "bg-white rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col border border-gray-100 group";
+                card.innerHTML = `
+                    <div class="h-2 bg-point scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
+                    <div class="p-8 flex-1">
+                        <div class="text-xs font-bold text-point mb-2 tracking-widest uppercase">${c.type}</div>
+                        <h3 class="text-2xl font-bold mb-4 flex items-center">
+                            <span class="mr-3 text-3xl">${c.flag}</span>
+                            ${c.country}
+                        </h3>
+                        <p class="text-gray-600 leading-relaxed mb-6 line-clamp-3">${c.summary}</p>
+                    </div>
+                    <div class="px-8 pb-8">
+                        <button onclick="openModal('${c.id}')" class="w-full py-3 bg-gray-50 border border-gray-200 text-[#0F0F0F] font-bold rounded hover:bg-point hover:text-white hover:border-point transition-all flex justify-center items-center gap-2">
+                            상세보기 <i data-lucide="external-link" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        function setupEventListeners() {
+            // Search
+            document.getElementById('search-input').addEventListener('input', (e) => {
+                renderCards(e.target.value);
+            });
+
+            // Navbar & Scroll
+            window.addEventListener('scroll', () => {
+                const nav = document.getElementById('navbar');
+                const toTop = document.getElementById('to-top-btn');
+                
+                if (window.scrollY > 50) {
+                    nav.classList.add('nav-scrolled');
+                } else {
+                    nav.classList.remove('nav-scrolled');
+                }
+
+                if (window.scrollY > 300) {
+                    toTop.classList.remove('opacity-0', 'translate-y-10', 'pointer-events-none');
+                } else {
+                    toTop.classList.add('opacity-0', 'translate-y-10', 'pointer-events-none');
+                }
+            });
+        }
+
+        function scrollToId(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                const offset = 100;
+                const pos = el.getBoundingClientRect().top + window.pageYOffset - offset;
+                window.scrollTo({ top: pos, behavior: 'smooth' });
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function openModal(id) {
+            const data = CASE_STUDIES.find(c => c.id === id);
+            if (!data) return;
+
+            document.getElementById('modal-title').innerHTML = `<span class="mr-3">${data.flag}</span> ${data.country} 상세 사례`;
+            document.getElementById('modal-badge').innerText = `유형: ${data.type}`;
+            document.getElementById('modal-summary').innerText = `"${data.summary}"`;
+            document.getElementById('modal-body').innerText = data.details;
+
+            const modal = document.getElementById('modal');
+            const content = document.getElementById('modal-content');
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+            }, 10);
+            
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('modal');
+            const content = document.getElementById('modal-content');
+            
+            content.classList.add('scale-95', 'opacity-0');
+            
+            setTimeout(() => {
+                modal.classList.remove('flex');
+                modal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }, 300);
+        }
+    </script>
+</body>
+</html>
